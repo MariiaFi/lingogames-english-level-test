@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Level Test | CEFR A1-B2</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --success: #10b981;
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .app-container { width: 100%; max-width: 650px; margin-top: 40px; }
+        .hidden { display: none !important; }
+
+        #progress-container { margin-bottom: 2rem; }
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        .progress-bar { height: 8px; background: var(--border-color); border-radius: 4px; overflow: hidden; }
+        #progress-fill { height: 100%; background: var(--primary); width: 0%; transition: width 0.4s ease; }
+
+        .card {
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        h1 { font-size: 1.8rem; margin-bottom: 1rem; text-align: center; }
+        p { color: var(--text-muted); margin-bottom: 1.5rem; text-align: center; }
+
+        .question-text { font-size: 1.25rem; font-weight: 600; margin-bottom: 2rem; color: var(--text-main); }
+        .options-grid { display: grid; gap: 12px; }
+
+        .option-btn {
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            padding: 1rem;
+            border-radius: var(--radius);
+            text-align: left;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .option-btn:hover { border-color: var(--primary); background: #eff6ff; }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 1.2rem;
+            border-radius: var(--radius);
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: var(--transition);
+        }
+
+        .btn-primary:hover { background: var(--primary-hover); }
+        .test-features { list-style: none; margin: 2rem 0; text-align: left; display: inline-block; }
+        .test-features li { margin-bottom: 0.75rem; padding-left: 1.5rem; position: relative; }
+        .test-features li::before { content: '✓'; position: absolute; left: 0; color: var(--success); font-weight: bold; }
+        .result-score { font-size: 3rem; font-weight: 800; color: var(--primary); margin: 1rem 0; }
+        .result-level { font-size: 1.75rem; font-weight: 700; color: #1e293b; }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <div id="progress-container" class="hidden">
+            <div class="progress-info">
+                <span id="question-number">Вопрос 1 / 40</span>
+                <span id="level-indicator">Уровень: A1</span>
+            </div>
+            <div class="progress-bar"><div id="progress-fill"></div></div>
+        </div>
+
+        <main id="main-content">
+            <div id="screen-welcome" class="card" style="text-align: center;">
+                <h1>English Level Assessment</h1>
+                <p>Профессиональный тест на знание английского языка.</p>
+                <ul class="test-features">
+                    <li><strong>40 вопросов</strong> (перемешиваются каждый раз)</li>
+                    <li>Оценка по стандартам <strong>CEFR</strong></li>
+                    <li>Грамматика, лексика и контекст</li>
+                </ul>
+                <button id="start-btn" class="btn-primary">Начать тест</button>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const originalQuestions = [
+            // A1
+            { q: "Hello, what _______ your name?", options: ["is", "are", "am", "be"], correct: "is", level: "A1" },
+            { q: "I _______ to the gym every Monday.", options: ["goes", "go", "going", "gone"], correct: "go", level: "A1" },
+            { q: "There _______ five people in my family.", options: ["is", "be", "are", "am"], correct: "are", level: "A1" },
+            { q: "Do you like coffee? No, I _______.", options: ["doesn't", "no", "not", "don't"], correct: "don't", level: "A1" },
+            { q: "Whose book is this? It's _______.", options: ["mine", "my", "me", "I"], correct: "mine", level: "A1" },
+            { q: "She _______ a doctor. She works in a hospital.", options: ["has", "is", "does", "be"], correct: "is", level: "A1" },
+            { q: "We _______ breakfast at 8 o'clock.", options: ["having", "has", "eat", "eats"], correct: "eat", level: "A1" },
+            { q: "Where _______ you live?", options: ["does", "are", "do", "is"], correct: "do", level: "A1" },
+            { q: "I can _______ Spanish, but not French.", options: ["speak", "speaking", "speaks", "spoke"], correct: "speak", level: "A1" },
+            { q: "Yesterday, I _______ to the cinema.", options: ["go", "gone", "went", "goes"], correct: "went", level: "A1" },
+            // A2
+            { q: "I've never _______ to New York.", options: ["went", "be", "go", "been"], correct: "been", level: "A2" },
+            { q: "If it rains tomorrow, we _______ stay at home.", options: ["will", "would", "did", "are"], correct: "will", level: "A2" },
+            { q: "This car is _______ than my old one.", options: ["more fast", "fastest", "faster", "fast"], correct: "faster", level: "A2" },
+            { q: "Have you _______ your homework yet?", options: ["did", "done", "do", "does"], correct: "done", level: "A2" },
+            { q: "I enjoyed the film, _______ it was a bit too long.", options: ["because", "so", "but", "then"], correct: "but", level: "A2" },
+            { q: "You _______ smoke in the hospital. It's forbidden.", options: ["mustn't", "don't have to", "couldn't", "might not"], correct: "mustn't", level: "A2" },
+            { q: "She _______ her keys while she was running.", options: ["lose", "lost", "losing", "has lost"], correct: "lost", level: "A2" },
+            { q: "I'm looking forward _______ you next week.", options: ["to see", "see", "seeing", "to seeing"], correct: "to seeing", level: "A2" },
+            { q: "They _______ in London since 2015.", options: ["lived", "live", "have lived", "are living"], correct: "have lived", level: "A2" },
+            { q: "The station is _______ the end of this street.", options: ["at", "on", "in", "to"], correct: "at", level: "A2" },
+            // B1
+            { q: "I'll call you as soon as I _______.", options: ["arrive", "will arrive", "am arriving", "arrived"], correct: "arrive", level: "B1" },
+            { q: "I wish I _______ more time to travel.", options: ["have", "had", "would have", "will have"], correct: "had", level: "B1" },
+            { q: "The man _______ lives next door is an architect.", options: ["which", "who", "whom", "whose"], correct: "who", level: "B1" },
+            { q: "He suggested _______ a break.", options: ["to take", "take", "taking", "taken"], correct: "taking", level: "B1" },
+            { q: "By the time we arrived, the play _______.", options: ["already started", "has already started", "had already started", "starts"], correct: "had already started", level: "B1" },
+            { q: "I'm not used _______ up so early.", options: ["to getting", "to get", "get", "getting"], correct: "to getting", level: "B1" },
+            { q: "Despite _______ hard, he didn't pass the exam.", options: ["study", "to study", "studying", "he studied"], correct: "studying", level: "B1" },
+            { q: "I'd rather you _______ tell anyone about this.", options: ["don't", "not", "didn't", "won't"], correct: "didn't", level: "B1" },
+            { q: "Could you tell me where _______?", options: ["is the bank", "the bank is", "does the bank", "is a bank"], correct: "the bank is", level: "B1" },
+            { q: "The bridge _______ built in the 19th century.", options: ["is", "was", "has been", "were"], correct: "was", level: "B1" },
+            // B2
+            { q: "Hardly _______ entered the room when the phone rang.", options: ["had I", "I had", "did I", "I have"], correct: "had I", level: "B2" },
+            { q: "It's high time you _______ looking for a job.", options: ["start", "started", "starting", "will start"], correct: "started", level: "B2" },
+            { q: "She _______ have been at the party; I'm certain I saw her.", options: ["might", "must", "can't", "should"], correct: "must", level: "B2" },
+            { q: "I ________ have gone to the doctor earlier; now the pain is worse.", options: ["must", "would", "should", "could"], correct: "should", level: "B2" },
+            { q: "The company is on the _______ of bankruptcy.", options: ["edge", "verge", "border", "margin"], correct: "verge", level: "B2" },
+            { q: "Not only _______ the windows, but he also cleaned the floors.", options: ["did he wash", "he washed", "was he washing", "has he washed"], correct: "did he wash", level: "B2" },
+            { q: "I took a map _______ I wouldn't get lost.", options: ["so that", "in case", "owing to", "in order to"], correct: "so that", level: "B2" },
+            { q: "The project, _______ completion is expected in June, is over budget.", options: ["which", "whose", "that", "where"], correct: "whose", level: "B2" },
+            { q: "You ________ better see a dentist before it gets worse.", options: ["would", "should", "had", "ought"], correct: "had", level: "B2" },
+            { q: "Little _______ she know that her life was about to change.", options: ["did", "does", "had", "was"], correct: "did", level: "B2" }
+        ];
+
+        let testQuestions = [];
+        let currentIdx = 0;
+        let scores = { A1: 0, A2: 0, B1: 0, B2: 0 };
+
+        const main = document.getElementById('main-content');
+        const progCont = document.getElementById('progress-container');
+        const progFill = document.getElementById('progress-fill');
+        const qNumLabel = document.getElementById('question-number');
+        const lvlLabel = document.getElementById('level-indicator');
+
+        // Функция перемешивания (Fisher-Yates)
+        function shuffle(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function initTest() {
+            // Клонируем и перемешиваем вопросы
+            testQuestions = shuffle([...originalQuestions]).map(q => {
+                const correctVal = q.correct;
+                const shuffledOpts = shuffle([...q.options]);
+                return { ...q, options: shuffledOpts, correctIdx: shuffledOpts.indexOf(correctVal) };
+            });
+            
+            currentIdx = 0;
+            scores = { A1: 0, A2: 0, B1: 0, B2: 0 };
+            progCont.classList.remove('hidden');
+            render();
+        }
+
+        function render() {
+            const data = testQuestions[currentIdx];
+            const percent = (currentIdx / testQuestions.length) * 100;
+            
+            progFill.style.width = `${percent}%`;
+            qNumLabel.innerText = `Вопрос ${currentIdx + 1} / ${testQuestions.length}`;
+            lvlLabel.innerText = `Сложность: ${data.level}`;
+
+            main.innerHTML = `
+                <div class="card">
+                    <div class="question-text">${data.q}</div>
+                    <div class="options-grid">
+                        ${data.options.map((opt, i) => `
+                            <button class="option-btn" onclick="handleSelect(${i})">${opt}</button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        window.handleSelect = (i) => {
+            const data = testQuestions[currentIdx];
+            if (i === data.correctIdx) scores[data.level]++;
+
+            currentIdx++;
+            if (currentIdx < testQuestions.length) render();
+            else showFinalResults();
+        };
+
+        function showFinalResults() {
+            progCont.classList.add('hidden');
+            const total = Object.values(scores).reduce((a, b) => a + b, 0);
+            
+            let finalLvl = "Ниже A1";
+            if (scores.B2 >= 6) finalLvl = "B2 (Upper Intermediate)";
+            else if (scores.B1 >= 6) finalLvl = "B1 (Intermediate)";
+            else if (scores.A2 >= 6) finalLvl = "A2 (Elementary)";
+            else if (scores.A1 >= 6) finalLvl = "A1 (Beginner)";
+
+            const desc = {
+                "A1 (Beginner)": "Вы понимаете базовые фразы и можете строить простые предложения.",
+                "A2 (Elementary)": "Вы справляетесь с повседневными задачами на английском.",
+                "B1 (Intermediate)": "Вы готовы к путешествиям и общению на знакомые темы.",
+                "B2 (Upper Intermediate)": "Вы свободно выражаете мысли и понимаете сложные тексты.",
+                "Ниже A1": "Попробуйте начать обучение с самых азов."
+            };
+
+            main.innerHTML = `
+                <div class="card" style="text-align: center;">
+                    <h1>Результаты теста</h1>
+                    <p>Ваш уровень:</p>
+                    <div class="result-level">${finalLvl}</div>
+                    <div class="result-score">${total} / 40</div>
+                    <p style="margin-top: 10px;">${desc[finalLvl] || ""}</p>
+                    <button class="btn-primary" id="restart-btn">Пройти еще раз</button>
+                </div>
+            `;
+
+            document.getElementById('restart-btn').onclick = initTest;
+        }
+
+        document.getElementById('start-btn').onclick = initTest;
+    </script>
+</body>
+</html>
